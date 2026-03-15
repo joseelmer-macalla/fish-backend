@@ -30,8 +30,16 @@ async function bootstrap() {
     // --- Seeding Sensor Data ---
     console.log('Seeding Sensor Data...');
     const sensorDataCount = 50;
+    const stationNames = [
+      'Pond Alpha',
+      'Pond Beta',
+      'Pond Gamma',
+      'Station North',
+      'Station South',
+    ];
     const sensorDataEntities = _.times(sensorDataCount, () => {
       const entry = new SensorData();
+      entry.stationName = faker.helpers.arrayElement(stationNames);
       entry.temperatureSensor = faker.number.float({
         min: 20,
         max: 30,
