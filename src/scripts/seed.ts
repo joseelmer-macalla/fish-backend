@@ -39,6 +39,7 @@ async function bootstrap() {
     ];
     const sensorDataEntities = _.times(sensorDataCount, () => {
       const entry = new SensorData();
+      entry.sensorId = faker.string.uuid();
       entry.stationName = faker.helpers.arrayElement(stationNames);
       entry.temperatureSensor = faker.number.float({
         min: 20,

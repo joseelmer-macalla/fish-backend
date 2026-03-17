@@ -10,6 +10,9 @@ export class SensorData {
   @PrimaryGeneratedColumn()
   id: number;
 
+  @Column({ type: 'varchar' })
+  sensorId: string;
+
   @Column({ type: 'varchar', nullable: true })
   stationName: string;
 
